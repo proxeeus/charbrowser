@@ -105,6 +105,10 @@ class Charbrowser_SQL
          $this->_language = $language;
       }
       
+      //PHP 8.1+ throws an exception on a failed connection or query; this class
+      //checks for the error itself
+      mysqli_report(MYSQLI_REPORT_OFF);
+
       //create the connection
       $this->_mysql_handle = New mysqli($host, $user, $pass, $database, $port);
    }
